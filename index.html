@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMAGE HUNTER BATTLE</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+JP:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- TITLE SCREEN -->
+  <div id="screen-title" class="screen active">
+    <div class="scanlines"></div>
+    <div class="title-content">
+      <div class="title-badge">2 PLAYER BATTLE</div>
+      <h1 class="game-title">IMAGE<br><span>HUNTER</span></h1>
+      <p class="subtitle">AIが見つけた謎の画像を先に当てたほうが勝ち！</p>
+      <div class="rules-box">
+        <div class="rule"><span class="rule-num">01</span>AIがランダムなジャンルの画像を検索して表示</div>
+        <div class="rule"><span class="rule-num">02</span>画像を見て答えを考える（風景なら地名・国旗なら国名など）</div>
+        <div class="rule"><span class="rule-num">03</span>先に「BUZZ!」を押して正解したらポイントゲット</div>
+        <div class="rule"><span class="rule-num">04</span>5ラウンド戦って合計点が高い方の勝ち！</div>
+      </div>
+      <button class="btn-start" onclick="App.startGame()">GAME START</button>
+    </div>
+  </div>
+
+  <!-- LOADING SCREEN -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-inner">
+      <div class="loading-icon">🔍</div>
+      <div class="loading-text" id="loading-text">AIが画像を検索中...</div>
+      <div class="loading-bar"><div class="loading-progress" id="loading-progress"></div></div>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="hud">
+      <div class="hud-player p1-color">
+        <div class="hud-name">P1</div>
+        <div class="hud-score" id="score-p1">0</div>
+      </div>
+      <div class="hud-center">
+        <div class="round-label">ROUND</div>
+        <div class="round-num" id="round-num">1<span>/5</span></div>
+      </div>
+      <div class="hud-player p2-color">
+        <div class="hud-name">P2</div>
+        <div class="hud-score" id="score-p2">0</div>
+      </div>
+    </div>
+
+    <div class="genre-tag" id="genre-tag">LOADING...</div>
+
+    <div class="image-frame">
+      <img id="quiz-image" src="" alt="quiz image" />
+      <div class="image-overlay" id="image-overlay"></div>
+    </div>
+
+    <div class="hint-area" id="hint-area"></div>
+
+    <div class="buzz-zone" id="buzz-zone">
+      <button class="buzz-btn p1-btn" id="buzz-p1" onclick="App.buzz(1)">
+        <span class="buzz-label">P1</span>
+        <span class="buzz-text">BUZZ!</span>
+        <span class="buzz-key">← キー</span>
+      </button>
+      <button class="buzz-btn p2-btn" id="buzz-p2" onclick="App.buzz(2)">
+        <span class="buzz-label">P2</span>
+        <span class="buzz-text">BUZZ!</span>
+        <span class="buzz-key">→ キー</span>
+      </button>
+    </div>
+
+    <!-- Answer input (shown after buzz) -->
+    <div class="answer-panel" id="answer-panel">
+      <div class="answer-header" id="answer-header">P1 回答中...</div>
+      <input type="text" id="answer-input" placeholder="答えを入力..." autocomplete="off" />
+      <div class="answer-btns">
+        <button class="btn-submit" onclick="App.submitAnswer()">送信</button>
+        <button class="btn-cancel" onclick="App.cancelBuzz()">キャンセル</button>
+      </div>
+    </div>
+
+    <!-- Result overlay (shown after answer judged) -->
+    <div class="result-overlay" id="result-overlay">
+      <div class="result-icon" id="result-icon">✓</div>
+      <div class="result-text" id="result-text">正解！</div>
+      <div class="correct-answer-text" id="correct-answer-text"></div>
+      <button class="btn-next" id="btn-next" onclick="App.nextRound()">次のラウンド →</button>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div id="screen-final" class="screen">
+    <div class="final-content">
+      <div class="final-title" id="final-title">GAME OVER</div>
+      <div class="final-winner" id="final-winner"></div>
+      <div class="final-scores">
+        <div class="final-player p1-color">
+          <div class="fp-name">PLAYER 1</div>
+          <div class="fp-score" id="final-score-p1">0</div>
+          <div class="fp-pts">pts</div>
+        </div>
+        <div class="final-vs">VS</div>
+        <div class="final-player p2-color">
+          <div class="fp-name">PLAYER 2</div>
+          <div class="fp-score" id="final-score-p2">0</div>
+          <div class="fp-pts">pts</div>
+        </div>
+      </div>
+      <button class="btn-start" onclick="App.restart()">もう一度プレイ</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
